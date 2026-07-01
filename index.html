@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ResponsiveLab – Device Testing Suite</title>
+  <meta name="description" content="Test your website across 80+ real devices — phones, tablets, laptops, desktops, TVs, wearables and foldables." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..900;1,14..32,300..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient background -->
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- ── App shell ── -->
+  <div class="app-shell">
+
+    <!-- ── Header ── -->
+    <header class="topbar" role="banner">
+      <div class="topbar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="5" y="2" width="14" height="20" rx="2.5"/><circle cx="12" cy="18.5" r="1"/></svg>
+        </div>
+        <span class="brand-name">Responsive<em>Lab</em></span>
+        <span class="brand-badge">Pro</span>
+      </div>
+
+      <div class="topbar-url" role="search">
+        <div class="url-field" id="urlField">
+          <div class="url-protocol" id="urlProtocol">https://</div>
+          <input
+            id="urlInput"
+            type="text"
+            class="url-input"
+            placeholder="Enter URL to preview…"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Enter website URL"
+          />
+          <div class="url-actions">
+            <button class="url-clear hidden" id="urlClear" title="Clear" aria-label="Clear URL">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+            <button class="url-go" id="urlGo" title="Load URL" aria-label="Load URL">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="url-history" id="urlHistory"></div>
+      </div>
+
+      <nav class="topbar-nav" aria-label="Toolbar actions">
+        <button class="nav-btn" id="btnRefresh" title="Reload preview (⌘R)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        </button>
+        <button class="nav-btn" id="btnRotate" title="Rotate device (⌘↑)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38"/></svg>
+        </button>
+        <div class="nav-divider"></div>
+        <div class="zoom-pill">
+          <button class="zoom-step" id="zoomOut" aria-label="Zoom out">−</button>
+          <button class="zoom-val" id="zoomReset" aria-label="Reset zoom">100%</button>
+          <button class="zoom-step" id="zoomIn" aria-label="Zoom in">+</button>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="view-tabs" role="tablist" aria-label="View mode">
+          <button class="view-tab active" id="tabSingle" role="tab" aria-selected="true" title="Single device view">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+          </button>
+          <button class="view-tab" id="tabCompare" role="tab" aria-selected="false" title="Compare view">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="9" height="18" rx="1"/><rect x="13" y="3" width="9" height="18" rx="1"/></svg>
+          </button>
+          <button class="view-tab" id="tabTrio" role="tab" aria-selected="false" title="Mobile + Tablet + Desktop">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="6" width="6" height="12" rx="1"/><rect x="9" y="4" width="6" height="16" rx="1"/><rect x="17" y="2" width="6" height="20" rx="1"/></svg>
+          </button>
+        </div>
+        <div class="nav-divider"></div>
+        <button class="nav-btn theme-btn" id="btnTheme" title="Toggle theme">
+          <svg class="icon-dark" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-light hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+      </nav>
+    </header>
+
+    <!-- ── Body ── -->
+    <div class="body-split">
+
+      <!-- ── Sidebar ── -->
+      <aside class="sidebar" id="sidebar" aria-label="Device selector">
+        <!-- Search -->
+        <div class="sidebar-search">
+          <div class="search-field">
+            <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="deviceSearch" type="text" placeholder="Search devices…" autocomplete="off" spellcheck="false" aria-label="Search devices" />
+            <button class="search-clear hidden" id="searchClear" aria-label="Clear search">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Device categories (injected by JS) -->
+        <div class="sidebar-categories" id="sidebarCategories"></div>
+
+        <!-- Custom size -->
+        <div class="sidebar-custom">
+          <div class="custom-header">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+            Custom Size
+          </div>
+          <div class="custom-body">
+            <div class="custom-inputs">
+              <div class="custom-field"><label>W</label><input id="customW" type="number" min="100" max="9999" placeholder="1280" /></div>
+              <div class="custom-sep">×</div>
+              <div class="custom-field"><label>H</label><input id="customH" type="number" min="100" max="9999" placeholder="800" /></div>
+            </div>
+            <button class="custom-apply" id="applyCustom">Apply</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ── Canvas ── -->
+      <main class="canvas-wrap" id="canvasWrap" role="main" aria-label="Preview canvas">
+
+        <!-- Info strip -->
+        <div class="info-strip" id="infoStrip">
+          <div class="strip-device" id="stripDevice">
+            <span class="strip-icon" id="stripIcon"></span>
+            <span class="strip-name" id="stripName">iPhone 15 Pro</span>
+            <span class="strip-dims" id="stripDims">393 × 852</span>
+          </div>
+          <div class="strip-center">
+            <span class="bp-chip" id="bpChip"></span>
+          </div>
+          <div class="strip-right">
+            <span class="strip-hint">Ctrl+Scroll to zoom</span>
+          </div>
+        </div>
+
+        <!-- Stage -->
+        <div class="stage" id="stage">
+          <div class="stage-inner" id="stageInner">
+
+            <!-- Single view -->
+            <div class="scene" id="scene">
+              <!-- frame injected by JS -->
+            </div>
+
+            <!-- Compare / Trio views -->
+            <div class="multi-scene hidden" id="multiScene"></div>
+
+          </div>
+        </div>
+
+        <!-- Welcome overlay -->
+        <div class="welcome" id="welcome">
+          <div class="welcome-card">
+            <div class="welcome-glyph">
+              <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="5" y="2" width="14" height="20" rx="2.5"/><rect x="2" y="7" width="20" height="12" rx="2"/><circle cx="12" cy="19" r="1"/></svg>
+            </div>
+            <h1>Test on any device</h1>
+            <p>Enter a URL above, then pick any device from the sidebar to preview your site in real dimensions.</p>
+            <div class="quick-set">
+              <span class="qs-label">Try with:</span>
+              <button class="qs-btn" data-url="https://example.com">example.com</button>
+              <button class="qs-btn" data-url="https://wikipedia.org">wikipedia.org</button>
+              <button class="qs-btn" data-url="https://vercel.com">vercel.com</button>
+              <button class="qs-btn" data-url="http://localhost:3000">localhost:3000</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- ── Status bar ── -->
+    <footer class="statusbar" role="contentinfo" aria-label="Status bar">
+      <div class="status-left">
+        <div class="status-indicator" id="statusIndicator"></div>
+        <span class="status-msg" id="statusMsg">Ready</span>
+      </div>
+      <div class="status-right">
+        <kbd class="kbd">⌘ Enter</kbd><span class="kbd-hint">load</span>
+        <kbd class="kbd">⌘ R</kbd><span class="kbd-hint">refresh</span>
+        <kbd class="kbd">⌘ ↑</kbd><span class="kbd-hint">rotate</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Toasts -->
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
